@@ -19,6 +19,12 @@ var authenticationSettings = new AuthenticationSettings();
 
 builder.Configuration.GetSection("Authentication").Bind(authenticationSettings);
 
+if (string.IsNullOrWhiteSpace(authenticationSettings.JwtKey))
+{
+    throw new InvalidOperationException(
+        "Authentication:JwtKey is not configured. Set it via environment variables or `dotnet user-secrets set \"Authentication:JwtKey\" \"<your-key>\"`.");
+}
+
 builder.Services.AddSingleton(authenticationSettings);
 
 builder.Services.AddAuthentication(option =>
